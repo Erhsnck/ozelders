@@ -1,0 +1,196 @@
+@charset "UTF-8";
+
+/* Değişkenler */
+:root {
+    
+    --primary-color: #2c3e50;    /* Lacivert (Dark Blue) */
+    --secondary-color: #3498db;  /* Mavi (Blue) */
+    --bg-color: #f4f7f6;
+    --table-stripe: #d9e1f2;
+}
+
+/* Genel Ayarlar */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    color: #333;
+}
+
+/* Üst Navigasyon */
+nav {
+    background: var(--primary-color);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-size: 14px;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+nav a:hover {
+    background: var(--secondary-color);
+}
+
+/* Ana Taşıyıcı Düzeni */
+.package-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Yan Menü (Sol) */
+.package-sidebar {
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.package-link {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 600;
+    text-decoration: none;
+    color: #495057;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    width: fit-content; /* Sadece metin genişliği kadar */
+}
+
+.package-link:hover {
+    background: #f1f3f5;
+    transform: translateX(5px);
+}
+
+.package-link.active {
+    background: var(--secondary-color);
+    color: white;
+    border-color: #2980b9;
+}
+
+/* Tablo Alanı ve Kartlar */
+.tables-container {
+    flex: 1;
+}
+
+.section-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Tablo Stilleri */
+table, .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+td:first-child {
+    font-weight: bold;
+    color: #222;
+}
+
+th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+tr:nth-child(even) {
+    background-color: var(--table-stripe);
+}
+
+/* --- MOBİL UYUMLULUK --- */
+@media (max-width: 768px) {
+    nav {
+        padding: 5px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .package-wrapper {
+        flex-direction: column;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .package-sidebar {
+        width: 100%;
+        display: flex;
+        flex-direction: row; /* Yan menü mobilde yan yana butonlara dönüşür */
+        flex-wrap: wrap;
+        gap: 8px;
+        flex: none;
+    }
+
+    .package-link {
+        padding: 10px;
+        font-size: 13px;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .tables-container {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Tabloları kaydırılabilir yapma */
+    .section-card {
+        padding: 15px;
+        overflow-x: auto; /* Kart içindeki tablo taşarsa kaydırılsın */
+    }
+
+    table, .price-table {
+        min-width: 500px; /* Çok küçülüp bozulmasın, kaydırılsın */
+    }
+
+    .price-table th, .price-table td {
+        font-size: 14px;
+        padding: 8px 4px;
+    }
+}

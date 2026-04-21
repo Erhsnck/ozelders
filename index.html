@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik Özel Ders & Tasarım Hizmetleri</title>
+    
+    <link rel="stylesheet" href="anasayfa.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozel-ders.html">Matematik Özel Ders</a>
+    <a href="insta.html">Instagram Fiyatlandırması</a>
+    <a href="soru.html">Soru Tasarım Fiyatlandırması</a>
+</nav>
+
+
+
+<div class="main-layout">
+<aside class="sidebar-calendar">
+    <div class="calendar-card">
+        <div class="calendar-header">
+            <span id="monthYear">Nisan 2026</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+            </div>
+    </div>
+    <div class="info-box" style="margin-top: 20px;">
+            <h3>Duyuru</h3>
+            <p>Tasarımlar 1-2 günde oluşturulmaktadır.</p>
+        </div>
+    
+</aside>
+<main class="content-main">
+   <div class="countdown-container">
+    <div class="countdown-box">
+        <span class="countdown-label">YKS (TYT) 2026'ya Kalan Süre:</span>
+        <span class="countdown-time" id="yksTimer">Hesaplanıyor...</span>
+    </div>
+    <div class="countdown-box">
+        <span class="countdown-label">LGS 2026'ya Kalan Süre:</span>
+        <span class="countdown-time" id="lgsTimer">Hesaplanıyor...</span>
+    </div>
+</div>
+
+    <div class="content-area">
+        <div class="content-card">
+            <h2>Sınav Sürecinde Matematik ve Özel Dersin Rolü</h2>
+            <p>TYT-AYT ve LGS sınavları, sadece bilgi ölçen değil, aynı zamanda zaman yönetimi ve strateji becerisini test eden dönüm noktalarıdır. Matematik, bu sınavların kalbi konumundadır. Profesyonel rehberlik ve kişiye özel ders planlarıyla öğrencilerin korkulu rüyası olan konuları, en güçlü yanlarına dönüştürüyoruz.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Instagram Sosyal Medya Reklam Hazırlığı</h2>
+            <p>Eğitim kurumları ve bireysel eğitmenler için dijital dünyada fark edilmek artık bir zorunluluk. <strong>Instagram reklam yönetimi ve içerik tasarımı</strong> hizmetimizle, profesyonel görseller ve hedef kitle odaklı reklam stratejileri sunuyoruz. Markanızı doğru kitleye ulaştırarak etkileşimlerinizi artırıyoruz.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Profesyonel Soru Tasarım Hizmetleri</h2>
+            <p>Yeni nesil sınav formatına (ÖSYM ve MEB tarzı) tam uyumlu <strong>özgün soru tasarımları</strong> yapıyoruz. Dizgi, mizanpaj ve görsel kalitesi yüksek, pedagojik kriterlere uygun içeriklerle yayıncılık ve test bankası hazırlık süreçlerinizde çözüm ortağınız oluyoruz.</p>
+        </div>
+    </div>
+</main>
+
+<script>
+	
+
+	// Sayfa yüklenince resimleri bas
+	
+    function updateCountdowns() {
+        const now = new Date().getTime();
+        
+        // Sınav Tarihleri
+        const exams = [
+            { date: new Date("June 20, 2026 10:00:00").getTime(), id: "yksTimer" },
+            { date: new Date("June 13, 2026 09:30:00").getTime(), id: "lgsTimer" }
+        ];
+
+        exams.forEach(exam => {
+            const diff = exam.date - now;
+            const timerElement = document.getElementById(exam.id);
+            
+            if (timerElement) {
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    timerElement.innerHTML = days + " Gün " + hours + " Saat";
+                } else {
+                    timerElement.innerHTML = "Sınav Günü!";
+                }
+            }
+        });
+    }
+
+    function generateCalendar() {
+        const now = new Date(); // Şu anki tarih: 12 Nisan 2026
+        const month = now.getMonth();
+        const year = now.getFullYear();
+        const today = now.getDate(); // 12
+
+        const monthNames = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+        const dayNames = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+        
+        document.getElementById("monthYear").innerText = monthNames[month] + " " + year;
+
+        const grid = document.getElementById("calendarGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        // Gün İsimleri
+        dayNames.forEach(name => {
+            const div = document.createElement("div");
+            div.className = "calendar-day-name";
+            div.innerText = name;
+            grid.appendChild(div);
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const startingPoint = (firstDay === 0) ? 6 : firstDay - 1;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        // Boşluklar
+        for (let i = 0; i < startingPoint; i++) {
+            grid.appendChild(document.createElement("div"));
+        }
+
+        // Günler
+        for (let day = 1; day <= daysInMonth; day++) {
+            const div = document.createElement("div");
+            div.className = "calendar-day";
+            
+            // BUGÜNÜN TARİHİNİ KONTROL ET (12 Nisan)
+            if (day === today) {
+                div.classList.add("today");
+            }
+            
+            div.innerText = day;
+            grid.appendChild(div);
+        }
+    }
+
+    // Başlatıcılar
+    document.addEventListener('DOMContentLoaded', function() {
+        generateCalendar();
+        updateCountdowns();
+        setInterval(updateCountdowns, 1000 * 60); // Dakikada bir güncelle
+    });
+</script>
+
+</body>
+</html>

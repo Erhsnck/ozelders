@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soru Tasarım Projeleri</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px; margin: auto; }
+        .back-btn { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #3498db; font-weight: bold; }
+        h2 { color: #2c3e50; border-left: 5px solid #3498db; padding-left: 10px; margin-top: 30px; }
+        .project-list { list-style: none; padding: 0; }
+        .project-item { background: #fff; border: 1px solid #ddd; margin-bottom: 10px; border-radius: 5px; transition: transform 0.2s; }
+        .project-item:hover { transform: translateX(10px); border-color: #3498db; }
+        .project-item a { display: block; padding: 15px; text-decoration: none; color: #333; display: flex; align-items: center; }
+        .pdf-icon { margin-right: 15px; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="soru.html" class="back-btn">← Ücret Tablosuna Dön</a>
+    <h1>Soru Tasarım Projeleri</h1>
+
+    <h2>BİLSEM Projeleri</h2>
+    <ul id="bilsem-list" class="project-list"></ul>
+
+    <h2>TYT-AYT Projeleri</h2>
+    <ul id="tyt-list" class="project-list"></ul>
+</div>
+
+<script>
+    async function checkAndLoadPDFs(prefix, listId, displayName) {
+        const gallery = document.getElementById(listId);
+        let index = 1;
+        let active = true;
+
+        while (active && index <= 50) { // Güvenlik için max 50
+            const pdfPath = prefix + index + ".pdf";
+            
+            try {
+                // Fetch ile dosyanın varlığını kontrol ediyoruz
+                const response = await fetch(pdfPath, { method: 'HEAD' });
+
+                if (response.ok) {
+                    const li = document.createElement('li');
+                    li.className = 'project-item';
+                    li.innerHTML = `
+                        <a href="${pdfPath}" target="_blank">
+                            <span class="pdf-icon">📄</span> ${displayName} Projesi ${index} (PDF)
+                        </a>
+                    `;
+                    gallery.appendChild(li);
+                    index++;
+                } else {
+                    active = false; // Dosya yoksa döngüyü durdur
+                    console.log(prefix + " serisinde " + (index - 1) + " adet PDF bulundu.");
+                }
+            } catch (error) {
+                active = false;
+                console.log("Dosya tarama durduruldu veya bir hata oluştu.");
+            }
+        }
+    }
+
+    // Sayfa açıldığında iki kategoriyi de tara
+    window.onload = function() {
+        checkAndLoadPDFs('bilsem', 'bilsem-list', 'Bilsem');
+        checkAndLoadPDFs('tyt', 'tyt-list', 'TYT-AYT');
+    };
+</script>
+
+</body>
+</html>

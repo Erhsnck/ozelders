@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projelerim</title>
+    <style>
+        :root { --primary-color: #2c3e50; --secondary-color: #3498db; --bg-color: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-color); margin: 0; }
+        
+        .container { max-width: 1100px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; }
+        h2 { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; text-align: center; }
+        
+        .back-btn { display: inline-block; margin-bottom: 20px; text-decoration: none; color: var(--secondary-color); font-weight: bold; }
+        
+        /* Galeri Düzenlemesi */
+        .gallery { 
+            display: grid; 
+            /* Telefon, tablet ve PC fark etmeksizin 3 sütun */
+            grid-template-columns: repeat(3, 1fr); 
+            /* Resimler arası 2px boşluk */
+            gap: 2px; 
+            margin-top: 20px; 
+        }
+
+        .gallery img { 
+            width: 100%; 
+            /* Resimleri kare yapar */
+            aspect-ratio: 1 / 1; 
+            object-fit: cover; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            display: block;
+        }
+
+        .gallery img:hover { opacity: 0.8; }
+
+        .video-wrapper { margin-top: 40px; background: #000; border-radius: 10px; overflow: hidden; }
+        video { width: 100%; max-height: 550px; display: block; }
+
+        /* Lightbox */
+        #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; cursor: pointer; }
+        #lightbox img { max-width: 95%; max-height: 95%; border: 2px solid white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="insta.html" class="back-btn">← Geri Dön</a>
+    <h2>Projeler</h2>
+    
+    <div class="gallery" id="autoGallery"></div>
+
+    <div class="video-wrapper">
+        <video controls>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'">
+    <img id="zoomImg">
+</div>
+
+<script>
+    function zoom(src) {
+        document.getElementById('lightbox').style.display = 'flex';
+        document.getElementById('zoomImg').src = src;
+    }
+
+    function loadAllImages() {
+        const gallery = document.getElementById('autoGallery');
+        let index = 1;
+
+        function checkNextImage() {
+            const imgPath = index + ".png";
+            const tempImg = new Image();
+            tempImg.onload = function() {
+                const imgElement = document.createElement('img');
+                imgElement.src = imgPath;
+                imgElement.onclick = function() { zoom(this.src); };
+                gallery.appendChild(imgElement);
+                index++;
+                checkNextImage();
+            };
+            // Resim yoksa döngü durur
+            tempImg.onerror = function() {
+                console.log(index - 1 + " adet resim yüklendi.");
+            };
+            tempImg.src = imgPath;
+        }
+        checkNextImage();
+    }
+    window.onload = loadAllImages;
+</script>
+</body>
+</html>
